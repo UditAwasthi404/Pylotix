@@ -1,72 +1,56 @@
-# Electron + React + Vite Starter Project
+# Pylotix
 
----
+Pylotix is a desktop skill tracker built with Electron, React, and Vite. The home screen calls it "The Skill Tracker." You sign in, open a command-center dashboard, and work through courses, a roadmap, quizzes, docs, a YouTube view, community, productivity tools, and a profile.
 
-This repository provides a  starter template for building **desktop applications with Electron, React, and Vite**. It's set up using **Electron Forge's official Vite template**, offering a fast and efficient development experience with hot-reloading and optimized bundling as shown in the following [Tutorial](https://youtu.be/XmSQtyPjbxY).
-
-
-## Watch the Tutorial on Youtube:
-
-## [![Tutorial](https://img.youtube.com/vi/XmSQtyPjbxY/0.jpg)](https://youtu.be/XmSQtyPjbxY)
-
-A step‑by‑step video walkthrough demonstrating how to scaffold the project, integrate React via Vite, and push to GitHub.
+This repository is the Electron desktop client. Sign-in, token refresh, and course data talk to a companion API at `http://localhost:5500` (that API is not included here).
 
 ## Features
 
-* **Electron Forge:** Official and opinionated tool for creating, building, and packaging Electron apps.
-* **React:** A popular JavaScript library for building user interfaces.
-* **Vite:** A next-generation frontend tooling that provides an incredibly fast development server and optimized build process.
-* **Hot-Reloading:** Enjoy instant feedback on your UI changes during development.
-* **JSX Support:** Ready to write React components with JSX out-of-the-box.
-* **Renderer and Main Process Separation:** Clear structure for Electron's multi-process architecture.
-* **Secure Preload Script:** Demonstrates a safe way to expose APIs from the main process to the renderer.
+Screens in the app (see `src/App.jsx` and `src/pages/`):
 
----
+- Home, with a dark/light theme toggle
+- Sign in, sign up, and profile update
+- Dashboard: lists courses (cached locally, then synced from the API) and can start a new topic
+- Course, roadmap, quiz, activity, docs, YouTube, community, and productivity views
+- Success screen after key flows
 
-## Getting Started
+Auth uses access and refresh tokens stored in `localStorage` (`src/pages/auth.js`). The dashboard redirects to sign-in when no access token is present.
 
-These instructions will get you a copy of the project up and running on your local machine for development and testing purposes.
+## Tech stack
 
-### Prerequisites
+- Electron 36, packaged with Electron Forge
+- React 19 and React Router
+- Vite (main, preload, and renderer configs)
+- Lucide icons
 
-Make sure you have Node.js and npm (Node Package Manager) installed on your system.
+## Run locally
 
-* **Node.js:** Version 16.4.0 or higher.
-    You can check your Node.js version with:
-    ```bash
-    node -v
-    ```
-* **npm:**
-    Verify npm installation with:
-    ```bash
-    npm -v
-    ```
-
-### Installation
-
-1.  **Clone the repository:**
-    ```
-    git clone https://github.com/PikoCanFly/electron-react-vite-starter-project
-    ```
-
-2.  **Navigate into the project directory:**
-    ```bash
-    cd electron-react-vite-starter-project
-    ```
-
-3.  **Install dependencies:**
-    ```bash
-    npm install
-    ```
-
----
-
-## Usage
-
-### Running the Application
-
-To start the Electron application in development mode:
+Requires Node.js (the original template asked for 16.4 or newer).
 
 ```bash
+npm install
 npm start
+```
+
+That starts the Electron app in development mode via Electron Forge.
+
+To package a build:
+
+```bash
+npm run package
+npm run make
+```
+
+The client expects the API at `http://localhost:5500`. Start that service separately before using sign-in or course sync.
+
+## Layout
+
+```text
+src/
+├── main.js            # Electron main process
+├── preload.js
+├── renderer.jsx
+├── App.jsx            # Routes
+├── pages/             # Screens and auth helper
+└── components/
 ```
